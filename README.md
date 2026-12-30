@@ -73,3 +73,14 @@ GET /spyrit-essential?token=xxx
 ⚠️ **Avertissement sécurité** : cette route expose des numéros de version exacts (PHP, Symfony, serveur web, libs, BDD), utile pour
 du diagnostic mais aussi pour un attaquant qui chercherait des CVE connues sur ces versions précises si le token venait
 à fuiter. À ne pas exposer publiquement sans restriction complémentaire (IP allowlist, WAF) en production.
+
+## Audit de sécurité quotidien (`security-audit/`)
+
+Point d'entrée de l'audit en lecture seule lancé par SPYRIT Monitoring. Il reçoit le script de collecte par SSH et ne
+l'exécute que si sa signature correspond à `allowed_signers` (clé publique, sans secret). Sans ce fichier, tout est refusé.
+
+Installer le paquet n'ouvre aucun accès : il faut aussi autoriser la clé SSH du monitoring sur le compte du site, bridée
+à ce script. La commande est sur la page « Audit de sécurité » du monitoring.
+
+⚠️ Ne pas modifier ces deux fichiers ici : ils sont copiés de `tools/security-audit/` (dépôt `tma_monitoring`). Changer
+`allowed_signers` revient à choisir qui peut exécuter du code sur les serveurs audités.
