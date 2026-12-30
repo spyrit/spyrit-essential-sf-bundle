@@ -1,0 +1,2 @@
+# Convertis en CRLF (Windows), ces fichiers n'auraient plus la même empreinte et seraient refusés par l'audit.
+security-audit/* text eol=lf
